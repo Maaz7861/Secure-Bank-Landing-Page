@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} h-full antialiased w-full max-w-full overflow-x-hidden`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} h-full antialiased w-full max-w-full`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -49,7 +49,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-background text-foreground text-base">
+      <body className="min-h-full w-full max-w-full flex flex-col bg-background text-foreground text-base">
         <LanguageProvider>
           <ModalProvider>
             <ThemeProvider
@@ -58,7 +58,7 @@ export default function RootLayout({
               enableSystem={false}
               disableTransitionOnChange
             >
-              <div className="relative w-full max-w-full overflow-x-hidden flex flex-col flex-1">
+              <div className="relative w-full max-w-full flex flex-col flex-1">
                 {children}
               </div>
               <LoginModal />
