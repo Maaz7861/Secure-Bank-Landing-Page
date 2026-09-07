@@ -76,7 +76,10 @@ export function Navbar() {
         >
           
           {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div 
+            className="flex items-center gap-2 sm:gap-3 min-w-0 cursor-pointer"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
             <div 
               className={`relative w-auto flex items-center justify-center transition-all duration-300 ease-in-out shrink-0 ${
                 isScrolled ? 'h-8 sm:h-9 md:h-10' : 'h-9 sm:h-11 md:h-12'
