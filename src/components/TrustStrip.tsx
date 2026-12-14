@@ -16,7 +16,7 @@ export function TrustStrip() {
     {
       icon: ShieldCheck,
       title: "High-Yield Member Deposits",
-      desc: "Guaranteed interest up to 25.00% p.a. on Dhan Samriddhi FD and 16.00% p.a. on Dhanpravah RD with quarterly payout options."
+      desc: "Interest up to 12.00% p.a. plus up to 13% discipline bonus on Dhan Samriddhi FD, and up to 16.00% p.a. on Dhanpravah RD, with quarterly payout options."
     },
     {
       icon: Wallet,
@@ -26,12 +26,12 @@ export function TrustStrip() {
     {
       icon: Users,
       title: "Mahila Samriddhi Bachat Gat",
-      desc: "Dedicated micro-finance and up to 3X credit line assistance empowering women self-help groups towards self-reliance."
+      desc: "Dedicated micro-finance and up to 5X credit line assistance empowering women self-help groups towards self-reliance."
     },
     {
       icon: Coins,
       title: "Instant Secured Loans",
-      desc: "Fast processing Gold Loans, Property Loans & Overdraft (OD) up to ₹25 Lakhs at competitive interest rates."
+      desc: "Gold & collateral loans up to ₹1 Cr, business loans up to ₹25 Lakhs, personal loans up to ₹10 Lakhs and emergency Gold Rahat up to ₹50 Lakhs."
     }
   ]
 
@@ -64,7 +64,7 @@ export function TrustStrip() {
                 {[
                   { val: 'Registered', label: 'Co-operative Society' },
                   { val: '100%', label: 'Regulated & Secured' },
-                  { val: '25.00%', label: 'Max FD Interest Rate' },
+                  { val: '12.00%', label: 'Max FD Interest Rate' },
                 ].map((stat, i) => (
                   <div key={i} className="rounded-xl p-3 sm:p-5 text-center transition-all hover:bg-white/10 flex flex-col justify-center items-center" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.04)' }}>
                     <p className="text-sm sm:text-lg lg:text-xl font-black mb-1 tracking-tight text-white" style={{ color: 'white' }}>{stat.val}</p>

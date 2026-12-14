@@ -8,6 +8,14 @@ import { PiggyBank, CalendarRange, Clock } from "lucide-react"
 import { useModal } from "@/context/ModalContext"
 import { useLanguage } from "@/context/LanguageContext"
 
+// Source: SECURE UNITED BANK USER FILE (Secure Dhanpocket - Pigmy / Daily Collection Plan)
+const pigmyRates = [
+  { daily: "₹ 10 – ₹ 99", y1: "4.50%", y3: "5.75%", y5: "7.00%" },
+  { daily: "₹ 100 – ₹ 499", y1: "5.00%", y3: "6.25%", y5: "7.50%" },
+  { daily: "₹ 500 – ₹ 999", y1: "5.50%", y3: "6.75%", y5: "7.75%" },
+  { daily: "₹ 1,000 – ₹ 4,999", y1: "6.00%", y3: "7.00%", y5: "8.00%" },
+]
+
 export function RecurringDeposit() {
   const { openAccount } = useModal()
   const { t } = useLanguage()
@@ -44,10 +52,10 @@ export function RecurringDeposit() {
                     <CalendarRange className="h-10 w-10 text-primary mb-6" />
                     <h3 className="text-2xl font-bold mb-3">Monthly Savings</h3>
                     <p className="text-muted-foreground mb-6">
-                      Ideal for salaried individuals. Commit a fixed amount every month and earn up to 16% p.a. interest, compounding quarterly.
+                      Ideal for salaried individuals. Commit a fixed amount every month and earn up to 16% p.a. interest, calculated on each month&apos;s deposit balance.
                     </p>
                     <ul className="space-y-3 mb-8 text-sm font-medium">
-                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Start with just ₹ 500/month</li>
+                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Start with just ₹ 100/month</li>
                       <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Flexible tenures (12 to 84 months)</li>
                       <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Auto-debit from SIA Savings Account</li>
                     </ul>
@@ -99,9 +107,9 @@ export function RecurringDeposit() {
                       Perfect for shopkeepers and daily wage earners. Our agents collect your savings right from your doorstep every single day.
                     </p>
                     <ul className="space-y-3 mb-8 text-sm font-medium">
-                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary" /> Start with just ₹ 50/day</li>
+                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary" /> Start with just ₹ 10/day</li>
                       <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary" /> Doorstep collection by SIA Agents</li>
-                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary" /> Earn 6.00% p.a. simple interest</li>
+                      <li className="flex items-center gap-2 text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary" /> Earn up to 8.00% p.a. + up to 1.00% discipline bonus</li>
                     </ul>
                     <Button 
                       onClick={() => openAccount({ planName: "SIA Daily Pigmy RD", planType: "rd" })}
@@ -112,14 +120,34 @@ export function RecurringDeposit() {
                   </div>
                   
                   <div className="p-5 sm:p-8 md:p-12 flex flex-col justify-center text-center">
-                    <PiggyBank className="h-16 w-16 text-muted-foreground/30 mx-auto mb-4" />
+                    <PiggyBank className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" />
                     <h4 className="text-lg font-bold mb-2">Watch small drops make an ocean</h4>
-                    <p className="text-muted-foreground text-sm mb-6">
+                    <p className="text-muted-foreground text-sm mb-5">
                       Saving just ₹ 100 daily for 300 days gives you a lump sum of ₹ 31,500 at the end of the term.
                     </p>
+
+                    <div className="bg-background border border-border rounded-xl overflow-hidden mb-4 text-left">
+                      <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-secondary/50 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        <span>Daily Deposit</span>
+                        <span className="text-center">1 Year</span>
+                        <span className="text-center">3 Years</span>
+                        <span className="text-center">5 Years</span>
+                      </div>
+                      {pigmyRates.map((row, i) => (
+                        <div key={i} className="grid grid-cols-4 gap-2 px-3 py-2 text-xs border-t border-border/50 items-center">
+                          <span className="font-semibold text-foreground">{row.daily}</span>
+                          <span className="text-center font-medium">{row.y1}</span>
+                          <span className="text-center font-medium">{row.y3}</span>
+                          <span className="text-center font-bold text-primary">{row.y5}</span>
+                        </div>
+                      ))}
+                    </div>
+
                     <div className="bg-background border border-border p-4 rounded-xl">
                       <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-1">Maturity Rules</p>
-                      <p className="text-sm font-medium">Withdrawal allowed only after 365 days to earn full interest.</p>
+                      <p className="text-sm font-medium">
+                        Lock-in of 7 / 25 / 37 months for 1 / 3 / 5-year plans. Principal is 100% safe, and you can take an instant loan up to 80% of your deposit after lock-in.
+                      </p>
                     </div>
                   </div>
                 </div>

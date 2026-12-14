@@ -29,44 +29,60 @@ export function Calculator() {
     }
   }
 
-  const maxAmount = product === "daily" ? 10000 : (product === "monthly" ? 100000 : 10000000)
-  const minAmount = product === "daily" ? 100 : (product === "monthly" ? 1000 : 10000)
-  const stepAmount = product === "daily" ? 100 : (product === "monthly" ? 500 : 10000)
-  const maxTenure = 84
+  // Limits follow the society's plan sheet: Pigmy ₹10 - ₹4,999/day, Monthly RD ₹100 - ₹4,99,999/month,
+  // FD ₹2,500 - ₹1 Cr, FD tenures up to 61 months, Pension 1/3/5 years, Pigmy up to 5 years, Monthly RD up to 84 months.
+  const maxAmount = product === "daily" ? 4999 : (product === "monthly" ? 499999 : 10000000)
+  const minAmount = product === "daily" ? 10 : (product === "monthly" ? 100 : (product === "pension" ? 10000 : 2500))
+  const stepAmount = product === "daily" ? 10 : (product === "monthly" ? 500 : 10000)
+  const maxTenure = product === "monthly" ? 84 : (product === "fd" ? 61 : 60)
   const minTenure = 12
 
-  // Get dynamic rate based on PDF slabs and tenure
-  let rate = 15.00
-  if (product === "fd" || product === "pension") {
+  // Get dynamic rate based on the society's plan sheet (slab + tenure)
+  let baseRate = 0 // interest p.a.
+  let bonusRate = 0 // discipline bonus p.a. at maturity (FD only)
+  if (product === "fd") {
+    // Standard FD (₹2,500 - ₹1.99L), Gold FD (₹2L - ₹14.99L), VIP FD (₹15L - ₹1Cr+)
     if (amount < 200000) {
-      if (tenure <= 13) rate = 13.00
-      else if (tenure <= 25) rate = 14.00
-      else if (tenure <= 37) rate = 15.00
-      else rate = 16.00
+      if (tenure <= 13) { baseRate = 10.00; bonusRate = 3.00 }
+      else if (tenure <= 25) { baseRate = 10.50; bonusRate = 3.50 }
+      else if (tenure <= 37) { baseRate = 11.00; bonusRate = 4.00 }
+      else if (tenure <= 49) { baseRate = 11.00; bonusRate = 5.00 }
+      else { baseRate = 11.50; bonusRate = 7.00 }
     } else if (amount < 1500000) {
-      if (tenure <= 13) rate = 14.50
-      else if (tenure <= 25) rate = 16.50
-      else if (tenure <= 37) rate = 18.50
-      else rate = 20.50
+      if (tenure <= 13) { baseRate = 11.00; bonusRate = 3.50 }
+      else if (tenure <= 25) { baseRate = 11.00; bonusRate = 5.50 }
+      else if (tenure <= 37) { baseRate = 11.50; bonusRate = 7.00 }
+      else if (tenure <= 49) { baseRate = 11.50; bonusRate = 9.00 }
+      else { baseRate = 11.50; bonusRate = 10.00 }
     } else {
-      if (tenure <= 13) rate = 17.50
-      else if (tenure <= 25) rate = 20.00
-      else if (tenure <= 37) rate = 22.00
-      else rate = 25.00
+      // VIP FD is offered up to 49 months
+      if (tenure <= 13) { baseRate = 11.50; bonusRate = 6.00 }
+      else if (tenure <= 25) { baseRate = 11.50; bonusRate = 8.50 }
+      else if (tenure <= 37) { baseRate = 12.00; bonusRate = 10.00 }
+      else { baseRate = 12.00; bonusRate = 13.00 }
     }
+  } else if (product === "pension") {
+    // Jeevan Nidhi MIS: 0.70% / 0.85% / 1.00% per month for 1 / 3 / 5 years
+    if (tenure <= 12) baseRate = 8.40
+    else if (tenure <= 36) baseRate = 10.20
+    else baseRate = 12.00
   } else if (product === "monthly") {
-    if (tenure <= 12) rate = 10.00
-    else if (tenure <= 24) rate = 11.00
-    else if (tenure <= 36) rate = 12.00
-    else if (tenure <= 48) rate = 13.00
-    else if (tenure <= 60) rate = 14.00
-    else if (tenure <= 72) rate = 15.00
-    else rate = 16.00
+    if (tenure <= 12) baseRate = 10.00
+    else if (tenure <= 24) baseRate = 11.00
+    else if (tenure <= 36) baseRate = 12.00
+    else if (tenure <= 48) baseRate = 13.00
+    else if (tenure <= 60) baseRate = 14.00
+    else if (tenure <= 72) baseRate = 15.00
+    else baseRate = 16.00
   } else if (product === "daily") {
-    if (tenure <= 12) rate = 3.25
-    else if (tenure <= 36) rate = 4.25
-    else rate = 5.25
+    // Dhanpocket pigmy: rate depends on daily target slab and 1 / 3 / 5 year plan
+    const pigmy = amount < 100 ? [4.50, 5.75, 7.00]
+      : amount < 500 ? [5.00, 6.25, 7.50]
+      : amount < 1000 ? [5.50, 6.75, 7.75]
+      : [6.00, 7.00, 8.00]
+    baseRate = tenure <= 12 ? pigmy[0] : (tenure <= 36 ? pigmy[1] : pigmy[2])
   }
+  const rate = baseRate + bonusRate
 
   let investedAmount = amount
   let interestEarned = 0
@@ -235,8 +251,11 @@ export function Calculator() {
                 <div className="space-y-6 relative z-10 w-full h-full flex flex-col">
                   <div className="flex justify-between items-end border-b border-white/10 pb-4">
                     <div>
-                      <p className="text-xs font-medium text-white/50 uppercase tracking-widest mb-1">Interest Rate</p>
+                      <p className="text-xs font-medium text-white/50 uppercase tracking-widest mb-1">{bonusRate > 0 ? "Interest + Bonus" : "Interest Rate"}</p>
                       <p className="text-3xl font-black text-accent">{rate.toFixed(2)}% <span className="text-sm font-normal text-white/40">p.a.</span></p>
+                      {bonusRate > 0 && (
+                        <p className="text-[11px] text-white/50 mt-1">{baseRate.toFixed(2)}% interest + {bonusRate.toFixed(2)}% discipline bonus at maturity</p>
+                      )}
                     </div>
                   </div>
 

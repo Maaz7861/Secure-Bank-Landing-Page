@@ -10,7 +10,7 @@ export function FAQ() {
     },
     {
       q: "Can I withdraw my FD before maturity? What does it cost?",
-      a: "Yes. Premature withdrawal is always allowed after the initial 'mini lock' period (e.g., 7 months for shorter tenures). The early withdrawal rate is applied, and a penalty (plus 18% GST on penalty) is deducted as per the slab terms."
+      a: "Yes. Premature withdrawal is always allowed after the initial 'mini lock' period (e.g., 7 months for 13-month tenures). The pre-mature interest rate applies without the discipline bonus, and a penalty (plus 18% GST on penalty) is deducted as per the slab terms."
     },
     {
       q: "What is the mini lock period?",
@@ -18,7 +18,7 @@ export function FAQ() {
     },
     {
       q: "When is interest paid — monthly, quarterly or at maturity?",
-      a: "We offer a 'Quarterly Interest Withdrawal' facility on Fixed Deposits, allowing you to withdraw earned interest every 3 months. Alternatively, it can compound until maturity."
+      a: "We offer a 'Quarterly Interest Withdrawal' facility on Fixed Deposits, allowing you to withdraw earned interest every 3 months. The discipline bonus is paid at maturity. Quarterly withdrawal is not available on the 13-month Standard FD."
     },
     {
       q: "Who can become a member?",
