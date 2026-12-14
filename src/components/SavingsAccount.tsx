@@ -10,31 +10,77 @@ export function SavingsAccount() {
   const { openAccount } = useModal()
   const { t } = useLanguage()
 
+  // Source: SECURE UNITED BANK USER FILE (Secure Samriddhi Khata - Savings Account)
   const tiers = [
     {
       name: "SIA Secure Basic",
-      target: "Farmers, Students",
+      target: "Farmers, Students, Daily Earners",
       minBalance: "₹ 500",
-      rate: "2.00% p.a.",
-      features: ["Single, Joint, Minor", "Passbook included", "Withdrawal slip only"],
+      rate: "2.00%",
+      details: [
+        { label: "Daily Withdrawal Limit", value: "₹ 10,000" },
+        { label: "Non-Maintenance Penalty", value: "₹ 100 / month" },
+        { label: "Closing Charges", value: "₹ 100 (within 1 year)" },
+        { label: "Secure Coin Rewards", value: "Standard Points" },
+      ],
+      features: [
+        "Single operation only",
+        "Withdrawal slip only (no cheque book)",
+        "Free Basic Passbook",
+        "SMS & App alerts ₹ 50 / quarter",
+        "Auto-sweep to FD not available",
+      ],
       popular: false
     },
     {
       name: "SIA Secure Smart",
-      target: "Salaried, Middle-class",
+      target: "Salaried, Middle-class families",
       minBalance: "₹ 5,000",
-      rate: "5.50% p.a.",
-      features: ["Sweep to FD on request", "Premium Passbook", "Free SMS Alerts"],
+      rate: "5.50%",
+      details: [
+        { label: "Daily Withdrawal Limit", value: "₹ 1,00,000" },
+        { label: "Non-Maintenance Penalty", value: "₹ 250 / month" },
+        { label: "Closing Charges", value: "₹ 500 (within 1 year)" },
+        { label: "Secure Coin Rewards", value: "1x Multiplier" },
+      ],
+      features: [
+        "Single, Joint, Minor",
+        "5 cheque books (20 leaves) free / year",
+        "Premium Passbook",
+        "Free SMS alerts",
+        "Sweep to FD on request (above ₹ 25,000)",
+      ],
       popular: true
     },
     {
       name: "SIA Secure Elite",
-      target: "HNIs, Core Investors",
+      target: "HNIs, Core Investors, Management",
       minBalance: "₹ 25,000",
-      rate: "10.00% p.a.",
-      features: ["Auto-sweep to FD", "VIP Cover Passbook", "Dedicated Support"],
+      rate: "10.00%",
+      details: [
+        { label: "Daily Withdrawal Limit", value: "₹ 5,00,000" },
+        { label: "Non-Maintenance Penalty", value: "₹ 500 / month" },
+        { label: "Closing Charges", value: "Nil" },
+        { label: "Secure Coin Rewards", value: "3x Multiplier" },
+      ],
+      features: [
+        "Single, Joint, Minor",
+        "25 cheque books (20 leaves) free / year",
+        "Premium Passbook with VIP Cover",
+        "Free SMS + Dedicated Support",
+        "Auto-sweep to FD (balance above ₹ 50,000)",
+      ],
       popular: false
     }
+  ]
+
+  // Incremental slab system - interest applies slab-wise on the balance, capped at the plan's max rate
+  const slabs = [
+    { range: "₹ 1 – ₹ 99K", rate: "2.00%" },
+    { range: "₹ 1L – ₹ 2.99L", rate: "4.50%" },
+    { range: "₹ 3L – ₹ 4.99L", rate: "6.50%" },
+    { range: "₹ 5L – ₹ 9.99L", rate: "7.75%" },
+    { range: "₹ 10L – ₹ 4Cr", rate: "10.00%" },
   ]
 
   return (
@@ -73,10 +119,10 @@ export function SavingsAccount() {
                     </div>
                     
                     <div className="mb-6 pb-6 border-b border-border/50">
-                      <p className="text-sm font-medium text-muted-foreground mb-1">Interest Rate</p>
+                      <p className="text-sm font-medium text-muted-foreground mb-1">Interest Rate (Up to)</p>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-black text-foreground">{tier.rate.split(' ')[0]}</span>
-                        <span className="text-sm font-medium text-muted-foreground">{tier.rate.split(' ')[1]}</span>
+                        <span className="text-4xl font-black text-foreground">{tier.rate}</span>
+                        <span className="text-sm font-medium text-muted-foreground">p.a.</span>
                       </div>
                     </div>
 
@@ -86,6 +132,15 @@ export function SavingsAccount() {
                         <span className="font-bold text-foreground">{tier.minBalance}</span>
                       </div>
                       
+                      <dl className="mb-5 space-y-2 text-xs">
+                        {tier.details.map((d, dIdx) => (
+                          <div key={dIdx} className="flex items-center justify-between gap-3">
+                            <dt className="text-muted-foreground">{d.label}</dt>
+                            <dd className="font-semibold text-foreground text-right">{d.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+
                       <ul className="space-y-3">
                         {tier.features.map((feature, fIdx) => (
                           <li key={fIdx} className="flex items-start gap-3">
@@ -100,7 +155,7 @@ export function SavingsAccount() {
                     
                     <div className="mt-auto pt-6">
                       <Button 
-                        onClick={() => openAccount({ planName: `${tier.name} (${tier.rate})`, planType: "savings" })}
+                        onClick={() => openAccount({ planName: `${tier.name} (Up to ${tier.rate} p.a.)`, planType: "savings" })}
                         className="w-full font-bold bg-cyan-gradient text-black border-0 hover:opacity-90 shadow-[0_4px_15px_rgba(16,185,129,0.15)] cursor-pointer"
                       >
                         {tier.popular ? t("Apply Now", "अभी आवेदन करें") : t("Explore & Open", "देखें और खोलें")}
@@ -112,6 +167,28 @@ export function SavingsAccount() {
             ))}
           </div>
           
+          {/* Incremental slab rates */}
+          <div className="mt-10 rounded-2xl border border-border bg-background dark:bg-[#0A0A0A] p-4 sm:p-6">
+            <h3 className="text-sm sm:text-base font-bold text-foreground mb-1">
+              {t("Incremental Slab Interest Rates", "इंक्रीमेंटल स्लैब ब्याज दरें")}
+            </h3>
+            <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+              {t(
+                "Interest is calculated on the daily closing balance, slab by slab, and capped at your plan's maximum rate (Basic 2%, Smart 5.50%, Elite 10%). Upgrade your plan to earn more.",
+                "ब्याज दैनिक क्लोजिंग बैलेंस पर स्लैब के अनुसार गिना जाता है और आपके प्लान की अधिकतम दर (Basic 2%, Smart 5.50%, Elite 10%) तक सीमित रहता है।"
+              )}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {slabs.map((slab, sIdx) => (
+                <div key={sIdx} className="rounded-xl border border-border/60 bg-muted/30 p-3 text-center">
+                  <p className="text-[11px] text-muted-foreground font-medium mb-1">{slab.range}</p>
+                  <p className="text-base sm:text-lg font-black text-primary">Up to {slab.rate}</p>
+                  <p className="text-[10px] text-muted-foreground">p.a.</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-10 text-center">
             <Button 
               onClick={() => openAccount({ planName: "SIA Samriddhi Khata (Savings)", planType: "savings" })}

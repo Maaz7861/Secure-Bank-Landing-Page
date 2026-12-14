@@ -3,9 +3,15 @@
 import { Button } from "@/components/ui/Button"
 import { motion } from "framer-motion"
 import { HeartHandshake, ArrowRight, Shield } from "lucide-react"
-import Image from "next/image"
 import { useModal } from "@/context/ModalContext"
 import { useLanguage } from "@/context/LanguageContext"
+
+// Source: SECURE UNITED BANK USER FILE (Secure Jeevan Nidhi - Pension Plan MIS)
+const pensionPlans = [
+  { tenure: "1 Year", monthly: "0.70%", annual: "8.40%", payout: "₹ 700", bonus: "1.00%", best: false },
+  { tenure: "3 Years", monthly: "0.85%", annual: "10.20%", payout: "₹ 850", bonus: "2.00%", best: false },
+  { tenure: "5 Years", monthly: "1.00%", annual: "12.00%", payout: "₹ 1,000", bonus: "3.00%", best: true },
+]
 
 export function Pension() {
   const { openAccount } = useModal()
@@ -54,7 +60,13 @@ export function Pension() {
                   <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 border border-[#D4AF37]/40">
                     <Shield className="h-4 w-4 text-[#FDE047]" />
                   </div>
-                  <span className="font-semibold text-white text-sm md:text-base">Guaranteed up to 15.00% p.a. returns</span>
+                  <span className="font-semibold text-white text-sm md:text-base">Monthly payout up to 1.00% p.m. (12.00% p.a.)</span>
+               </li>
+               <li className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 border border-[#D4AF37]/40">
+                    <Shield className="h-4 w-4 text-[#FDE047]" />
+                  </div>
+                  <span className="font-semibold text-white text-sm md:text-base">Extra 1% – 3% yearly bonus on renewal</span>
                </li>
                <li className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 border border-[#D4AF37]/40">
@@ -86,19 +98,51 @@ export function Pension() {
             <div className="absolute inset-0 bg-gradient-to-tr from-[#10B981]/30 via-[#D4AF37]/25 to-transparent rounded-full blur-[90px] pointer-events-none scale-90" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-[#10B981]/20 rounded-full blur-[70px] pointer-events-none" />
             
-            {/* Seamless Blended Graphic (mix-blend-multiply dissolves white canvas 100%) */}
-            <div className="relative z-10 w-full flex flex-col items-center justify-center p-2 sm:p-4">
-              <Image 
-                src="/re.png"
-                alt="Jeevan Nidhi Pension Illustration"
-                width={1200}
-                height={800}
-                className="w-full h-auto object-contain max-w-[660px] mix-blend-multiply contrast-110 brightness-105 drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] transition-transform duration-500 hover:scale-[1.02]"
-                priority
-              />
+            {/* Monthly income illustration (rates from the society's Jeevan Nidhi plan sheet) */}
+            <div className="relative z-10 w-full max-w-[580px] rounded-3xl border border-[#D4AF37]/30 bg-black/40 backdrop-blur-md p-5 sm:p-7 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#FDE047] mb-3">Monthly Income Illustration</p>
 
-              {/* Sleek Stage Base Line Grounding the Image Bottom */}
-              <div className="relative w-full max-w-[580px] flex items-center justify-center mt-0 z-20 pointer-events-none">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
+                <div>
+                  <p className="text-xs text-emerald-100/70">Lump sum deposit</p>
+                  <p className="text-xl font-bold text-white">₹ 15,00,000</p>
+                </div>
+                <div className="sm:text-right">
+                  <p className="text-xs text-emerald-100/70">Monthly payout (5 Years @ 1.00% p.m.)</p>
+                  <p className="text-3xl sm:text-4xl font-black text-gold-gradient">₹ 15,000</p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-white/10 text-left">
+                <div className="grid grid-cols-4 gap-2 px-3 sm:px-4 py-2.5 bg-white/10 text-[10px] font-bold uppercase tracking-wider text-emerald-100/80">
+                  <span>Tenure</span>
+                  <span>Interest</span>
+                  <span>Payout / ₹ 1L</span>
+                  <span>Renewal Bonus</span>
+                </div>
+                {pensionPlans.map((plan) => (
+                  <div
+                    key={plan.tenure}
+                    className={`grid grid-cols-4 gap-2 px-3 sm:px-4 py-3 items-center border-t border-white/10 text-xs sm:text-sm ${plan.best ? "bg-[#D4AF37]/10" : ""}`}
+                  >
+                    <span className="font-bold text-white">{plan.tenure}</span>
+                    <span>
+                      <span className="font-bold text-[#FDE047] block">{plan.monthly} p.m.</span>
+                      <span className="text-[10px] text-emerald-100/60">({plan.annual} p.a.)</span>
+                    </span>
+                    <span className="font-semibold text-white">{plan.payout}</span>
+                    <span className="font-semibold text-emerald-300">+ {plan.bonus} <span className="text-[10px] font-normal text-emerald-100/60">yearly</span></span>
+                  </div>
+                ))}
+              </div>
+
+              <ul className="mt-4 space-y-1.5 text-[11px] text-emerald-100/70 leading-relaxed">
+                <li>• Loan up to 80% of your deposit after lock-in, without closing the MIS account.</li>
+                <li>• Premature exit: penalty (3% – 9% + GST) and a reduced rate of 4.50% – 6% p.a. apply.</li>
+              </ul>
+
+              {/* Sleek Stage Base Line */}
+              <div className="relative w-full flex items-center justify-center mt-5 pointer-events-none">
                 <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent shadow-[0_0_12px_#D4AF37]" />
                 <div className="absolute w-2/3 h-[1.5px] bg-gradient-to-r from-transparent via-[#10B981] to-transparent shadow-[0_0_15px_#10B981]" />
               </div>

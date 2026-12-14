@@ -11,7 +11,7 @@ export function OpenAccountModal() {
   const { t } = useLanguage()
 
   const [step, setStep] = useState(1)
-  const [selectedPlan, setSelectedPlan] = useState("SIA Smart Savings (4.00% p.a.)")
+  const [selectedPlan, setSelectedPlan] = useState("SIA Smart Savings (Up to 5.50% p.a. • Min ₹ 5,000)")
   const [fullName, setFullName] = useState("")
   const [mobile, setMobile] = useState("")
   const [email, setEmail] = useState("")
@@ -116,11 +116,11 @@ export function OpenAccountModal() {
                 </h4>
                 <div className="space-y-2 text-xs">
                   {[
-                    "SIA Basic Savings (2.50% p.a. • Min ₹ 500)",
-                    "SIA Smart Savings (4.00% p.a. • Min ₹ 5,000)",
-                    "SIA Elite Savings (7.00% p.a. • Min ₹ 25,000)",
-                    "SIA Dhan Samriddhi Fixed Deposit (Up to 25.00% p.a.)",
-                    "SIA Jeevan Nidhi Pension (1.00% Monthly Payout)",
+                    "SIA Basic Savings (Up to 2.00% p.a. • Min ₹ 500)",
+                    "SIA Smart Savings (Up to 5.50% p.a. • Min ₹ 5,000)",
+                    "SIA Elite Savings (Up to 10.00% p.a. • Min ₹ 25,000)",
+                    "SIA Dhan Samriddhi Fixed Deposit (Up to 12.00% p.a. + 13% bonus)",
+                    "SIA Jeevan Nidhi Pension (Up to 1.00% Monthly Payout)",
                     "SIA Dhanpravah Daily & Monthly RD",
                     "SIA Vyapar Current Account (Business)",
                   ].map((plan) => (

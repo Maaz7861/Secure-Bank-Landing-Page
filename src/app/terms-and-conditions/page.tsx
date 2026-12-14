@@ -92,15 +92,15 @@ export default function TermsAndConditionsPage() {
               <ul className="space-y-2.5 sm:space-y-2 pl-0 sm:pl-11 text-xs sm:text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                  <span><strong>Secure Basic Tier:</strong> Minimum balance ₹ 500; Interest rate 2.00% p.a.; Non-maintenance charge ₹ 100/month; Account closing charge ₹ 100 if closed within 1 year.</span>
+                  <span><strong>Secure Basic Tier:</strong> Minimum balance ₹ 500; Interest rate up to 2.00% p.a.; Daily withdrawal limit ₹ 10,000; Non-maintenance charge ₹ 100/month; Account closing charge ₹ 100 if closed within 1 year.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                  <span><strong>Secure Smart Tier:</strong> Minimum balance ₹ 5,000; Interest rate 5.50% p.a.; Non-maintenance charge ₹ 250/month; Sweep to FD facility on request (above ₹ 25,000).</span>
+                  <span><strong>Secure Smart Tier:</strong> Minimum balance ₹ 5,000; Interest rate up to 5.50% p.a.; Daily withdrawal limit ₹ 1,00,000; Non-maintenance charge ₹ 250/month; Account closing charge ₹ 500 if closed within 1 year; Sweep to FD facility on request (above ₹ 25,000).</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                  <span><strong>Secure Elite Tier:</strong> Minimum balance ₹ 25,000; Interest rate 10.00% p.a.; Non-maintenance charge ₹ 500/month; Automatic sweep to FD for balances above ₹ 50,000; Closing charge Nil.</span>
+                  <span><strong>Secure Elite Tier:</strong> Minimum balance ₹ 25,000; Interest rate up to 10.00% p.a.; Daily withdrawal limit ₹ 5,00,000; Non-maintenance charge ₹ 500/month; Automatic sweep to FD for balances above ₹ 50,000; Closing charge Nil.</span>
                 </li>
               </ul>
             </section>
@@ -112,17 +112,17 @@ export default function TermsAndConditionsPage() {
                 <span>Fixed Deposit (SIA Dhan Samriddhi) Terms & Rates</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pl-0 sm:pl-11 mb-2">
-                Fixed deposit schemes are offered across three investment slabs with tenures of 13, 25, 37, and 49 months. Total ROI includes base interest rates plus discipline/incentive bonuses:
+                Fixed deposit schemes are offered across three investment slabs with tenures of 13, 25, 37, 49 and 61 months (VIP FD: up to 49 months). Each rate below is the base interest p.a., with the extra discipline bonus p.a. payable at maturity shown separately:
               </p>
               <div className="pl-0 sm:pl-11 space-y-2 text-xs text-muted-foreground">
                 <div className="p-3 bg-muted/30 rounded-xl border border-border/50 leading-relaxed">
-                  <strong>Slab 1 (₹ 10K to ₹ 1.99L):</strong> 13 Months (13.00% p.a.), 25 Months (14.00% p.a.), 37 Months (15.00% p.a.), 49 Months (16.00% p.a.).
+                  <strong>Standard FD (₹ 2,500 to ₹ 1.99L):</strong> 13 Months (10.00% + 3.00% bonus), 25 Months (10.50% + 3.50%), 37 Months (11.00% + 4.00%), 49 Months (11.00% + 5.00%), 61 Months (11.50% + 7.00%).
                 </div>
                 <div className="p-3 bg-muted/30 rounded-xl border border-border/50 leading-relaxed">
-                  <strong>Slab 2 (₹ 2L to ₹ 14.99L):</strong> 13 Months (14.50% p.a.), 25 Months (16.50% p.a.), 37 Months (18.50% p.a.), 49 Months (20.50% p.a.).
+                  <strong>Gold FD (₹ 2L to ₹ 14.99L):</strong> 13 Months (11.00% + 3.50% bonus), 25 Months (11.00% + 5.50%), 37 Months (11.50% + 7.00%), 49 Months (11.50% + 9.00%), 61 Months (11.50% + 10.00%).
                 </div>
                 <div className="p-3 bg-muted/30 rounded-xl border border-border/50 leading-relaxed">
-                  <strong>Slab 3 (₹ 15L to ₹ 1 Cr):</strong> 13 Months (17.50% p.a.), 25 Months (20.00% p.a.), 37 Months (22.00% p.a.), 49 Months (25.00% p.a.).
+                  <strong>VIP FD (₹ 15L to ₹ 1 Cr &amp; above):</strong> 13 Months (11.50% + 6.00% bonus), 25 Months (11.50% + 8.50%), 37 Months (12.00% + 10.00%), 49 Months (12.00% + 13.00%).
                 </div>
               </div>
               <p className="text-xs text-muted-foreground pl-0 sm:pl-11 pt-1 leading-relaxed">
@@ -137,14 +137,14 @@ export default function TermsAndConditionsPage() {
                 <span>Premature Withdrawal & GST Penalty Bylaws</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pl-0 sm:pl-11">
-                Premature withdrawal of fixed or recurring deposits is permitted after the mandatory mini-lock period (e.g., 7 months for 13-month tenures, 13 months for 25-month tenures, 25 months for 37-month tenures, and 37 months for 49-month tenures).
+                Premature withdrawal of fixed or recurring deposits is permitted after the mandatory mini-lock period (e.g., 7 months for 13-month tenures, 13 months for 25-month tenures, 25 months for 37-month tenures, 37 months for 49-month tenures, and 49 months for 61-month tenures).
               </p>
               <div className="ml-0 sm:ml-11 p-3.5 sm:p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl sm:rounded-2xl text-xs text-foreground space-y-1">
                 <div className="font-bold flex items-center gap-2 text-amber-600 dark:text-amber-400">
                   <AlertCircle className="h-4 w-4 shrink-0" /> Penalty & Statutory Tax Rules:
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Premature withdrawal penalty rates (5% to 15%) will be deducted from earned interest as per scheme terms. As per tax regulations, all premature withdrawal penalties attract a mandatory 18% GST on the penalty amount.
+                  After-lock premature withdrawal penalties range from 5.00% to 8.50% (pre-lock withdrawals up to 15%), and the pre-mature interest rate (without discipline bonus) applies, as per scheme terms. As per tax regulations, all premature withdrawal penalties attract a mandatory 18% GST on the penalty amount.
                 </p>
               </div>
             </section>
@@ -156,7 +156,7 @@ export default function TermsAndConditionsPage() {
                 <span>Credit Facilities & Overdraft (OD) against Deposit</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pl-0 sm:pl-11">
-                Members holding active Fixed Deposits (SIA Dhan Samriddhi) are eligible for instant Overdraft (OD) facilities up to 90% of deposit value without closing their FD. Secured gold loans, property mortgage loans, and business credit lines up to ₹ 25 Lakhs are offered subject to valuation and co-operative loan committee approval.
+                Members holding active Fixed Deposits (SIA Dhan Samriddhi) are eligible for instant Overdraft (OD) facilities up to 90% of deposit value without closing their FD. Personal loans up to ₹ 10 Lakhs, business loans up to ₹ 25 Lakhs, gold and collateral mortgage loans up to ₹ 1 Crore, and emergency gold relief loans up to ₹ 50 Lakhs are offered subject to valuation and co-operative loan committee approval.
               </p>
             </section>
 

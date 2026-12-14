@@ -79,7 +79,7 @@ export function Hero() {
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-bold text-foreground">Secure Dhan Samriddhi FD</p>
-                            <p className="text-xs text-muted-foreground">Earn up to <strong className="text-accent">25.00% p.a.</strong> for 49 Months</p>
+                            <p className="text-xs text-muted-foreground">Interest up to <strong className="text-accent">12.00% p.a.</strong> + up to 13% bonus</p>
                           </div>
                         </motion.div>
                         <motion.div whileHover={{ scale: 1.02 }} className="flex items-center gap-3 bg-background/80 p-3 rounded-xl border border-border hover:border-accent/50 hover:shadow-md transition-all cursor-pointer group">
@@ -101,8 +101,8 @@ export function Hero() {
                             <Home className="h-5 w-5 text-primary group-hover:text-accent transition-colors" />
                           </div>
                           <div className="flex-1">
-                            <p className="text-sm font-bold text-foreground">Home & Property Loans</p>
-                            <p className="text-xs text-muted-foreground">Competitive interest rates starting at 15% p.a.</p>
+                            <p className="text-sm font-bold text-foreground">Mortgage & Gold Loans</p>
+                            <p className="text-xs text-muted-foreground">Loans up to ₹ 1 Cr • Interest from 15% p.a.</p>
                           </div>
                         </motion.div>
                         <motion.div whileHover={{ scale: 1.02 }} className="flex items-center gap-3 bg-background/80 p-3 rounded-xl border border-border hover:border-accent/50 hover:shadow-md transition-all cursor-pointer group">
@@ -111,7 +111,7 @@ export function Hero() {
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-bold text-foreground">Personal & Business Loans</p>
-                            <p className="text-xs text-muted-foreground">Instant approval up to ₹ 25 Lakhs</p>
+                            <p className="text-xs text-muted-foreground">Personal up to ₹ 10 L • Business up to ₹ 25 L</p>
                           </div>
                         </motion.div>
                       </motion.div>

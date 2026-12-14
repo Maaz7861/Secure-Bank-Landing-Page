@@ -11,13 +11,23 @@ export function CurrentAccount() {
   const { openAccount } = useModal()
   const { t } = useLanguage()
 
+  // Source: SECURE UNITED BANK USER FILE (Secure Vyapar Khata - Current Account)
   const tiers = [
     {
       name: "SIA Secure Vyapar",
-      target: "Small shopkeepers, local vendors",
+      target: "Small shopkeepers, Local vendors",
       minBalance: "₹ 5,000",
       cashLimit: "₹ 2,00,000 / mo",
-      features: ["Proprietorship only", "Standard charges for NEFT", "Monthly email statement"],
+      bonus: "0.50% p.a.",
+      penalty: "₹ 500 / month",
+      features: [
+        "Proprietorship, Single",
+        "Post-limit cash handling ₹ 4 per ₹ 1,000",
+        "Monthly email statement",
+        "Standard cheque book charges apply",
+        "Standard RTGS/NEFT fees apply",
+        "Overdraft (OD) not available",
+      ],
       elite: false
     },
     {
@@ -25,17 +35,42 @@ export function CurrentAccount() {
       target: "Regular traders, B2C sellers",
       minBalance: "₹ 25,000",
       cashLimit: "₹ 10,00,000 / mo",
-      features: ["Partnership & Company allowed", "50 free RTGS/NEFT per month", "OD up to 70% against FD"],
+      bonus: "1.00% p.a.",
+      penalty: "₹ 700 / month",
+      features: [
+        "Proprietorship, Partnership, Company",
+        "Post-limit cash handling ₹ 5 per ₹ 1,000",
+        "Bi-weekly email + App access",
+        "50 cheque leaves free / month",
+        "50 free RTGS/NEFT per month",
+        "OD up to 70% against FD",
+      ],
       elite: false
     },
     {
       name: "SIA Secure Corporate",
-      target: "Contractors, B2B distributors",
+      target: "Contractors, Pharma distributors, B2B",
       minBalance: "₹ 50,000",
-      cashLimit: "₹ 50,00,000 / mo",
-      features: ["Zero RTGS/NEFT charges", "OD up to 90% + priority processing", "Daily email + API for billing"],
+      cashLimit: "₹ 40,00,000 / mo",
+      bonus: "1.50% p.a.",
+      penalty: "₹ 1,000 / month",
+      features: [
+        "Company, Partnership, Authorized Signatories",
+        "Post-limit cash handling ₹ 6 per ₹ 1,000",
+        "Daily email + API integration for billing",
+        "Unlimited free chequebooks",
+        "Zero RTGS/NEFT charges",
+        "OD up to 90% against FD + priority processing",
+      ],
       elite: true
     }
+  ]
+
+  // Incremental balance incentive on top of the plan's discipline bonus
+  const incentives = [
+    { range: "₹ 3L – ₹ 4.99L", rate: "0.50%" },
+    { range: "₹ 5L – ₹ 9.99L", rate: "1.00%" },
+    { range: "₹ 10L – ₹ 4Cr", rate: "1.50%" },
   ]
 
   const container = {
@@ -117,6 +152,14 @@ export function CurrentAccount() {
                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mb-1">Free Cash Dep.</p>
                          <p className="font-bold text-sm text-foreground">{tier.cashLimit}</p>
                       </div>
+                      <div>
+                         <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mb-1">Discipline Bonus</p>
+                         <p className="font-bold text-sm text-primary">+ {tier.bonus}</p>
+                      </div>
+                      <div>
+                         <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mb-1">Non-Maint. Penalty</p>
+                         <p className="font-bold text-sm text-foreground">{tier.penalty}</p>
+                      </div>
                     </div>
 
                     <ul className="space-y-4 mb-8 flex-1">
@@ -139,6 +182,30 @@ export function CurrentAccount() {
               </motion.div>
             ))}
           </motion.div>
+
+          {/* Incremental balance incentive */}
+          <div className="mt-8 rounded-2xl border border-border bg-background dark:bg-[#0A0A0A] p-4 sm:p-6">
+            <h3 className="text-sm sm:text-base font-bold text-foreground mb-1">
+              {t("Incremental Balance Incentive (p.a.)", "इंक्रीमेंटल बैलेंस इंसेंटिव (प्रति वर्ष)")}
+            </h3>
+            <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+              {t(
+                "Up to 1.50% extra interest, calculated on the daily closing balance under the incremental slab system and credited monthly/quarterly as per applicable rules.",
+                "अधिकतम 1.50% अतिरिक्त ब्याज, दैनिक क्लोजिंग बैलेंस और इंक्रीमेंटल स्लैब सिस्टम के अनुसार गणना, मासिक/तिमाही क्रेडिट लागू नियमों के अनुसार।"
+              )}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {incentives.map((inc, iIdx) => (
+                <div key={iIdx} className="rounded-xl border border-border/60 bg-muted/30 p-3 text-center">
+                  <p className="text-[11px] text-muted-foreground font-medium mb-1">{inc.range}</p>
+                  <p className="text-base sm:text-lg font-black text-primary">Up to {inc.rate} <span className="text-[10px] font-medium text-muted-foreground">p.a.</span></p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-[11px] text-muted-foreground leading-relaxed">
+              * Maximum cash collection is ₹ 1.99 Lakh per day, subject to applicable Income Tax and RBI guidelines, with proper receipts and transaction records.
+            </p>
+          </div>
         </div>
       </div>
     </section>
